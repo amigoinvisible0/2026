@@ -644,7 +644,7 @@ function renderScreen(){
       <div class="ttl">${esc(win?T('winT'):T('loseT'))}</div>
       <div class="stage" id="eStage"><img id="ill" class="${cur.float?'float':''}" alt=""></div>
       <div class="box"><p id="eText"></p></div>
-      <div class="ebtn">${!last ? `<button class="pill go" id="eNext">${esc(T('tnext'))}</button>` : (win ? `<button class="pill warn" id="eExit">${esc(T('exit'))}</button>` : '')}</div></div>`;
+      <div class="ebtn">${!last ? `<button class="pill go" id="eNext">${esc(T('tnext'))}</button>` : `<button class="pill warn" id="eExit">${esc(T('exit'))}</button>`}</div></div>`;
     const stage = $('#eStage');
     bindImg($('#ill'), 'end', cur.img, () => {
       stage.classList.add('missing');
@@ -652,7 +652,7 @@ function renderScreen(){
     });
     const p = $('#eText'); p.textContent = cur.t;
     p.parentElement.onclick = () => finishTyping(p);
-    if(last && win) $('#eExit').onclick = () => { sfx.click(); stopSiren(); S = newGame(); save(); render(); };
+    if(last) $('#eExit').onclick = () => { sfx.click(); stopSiren(); S = newGame(); save(); render(); };
     if(!last) $('#eNext').onclick = () => { if(finishTyping(p)) return; sfx.click(); S.endStep = step + 1; save(); render(); };
     scr.classList.add('show');
     requestAnimationFrame(() => { fitText(p, scr.querySelector('.box'), 34, 14); typeInto(p, cur.t, {speed:40}); });
