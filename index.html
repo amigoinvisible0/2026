@@ -319,8 +319,9 @@ let cfg = mergeCfg(savedCfg || baked);
 let prefs = Object.assign({lang:'ca', sound:true}, LS.get('qeq_prefs')||{});
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function newGame(){ return { order:shuffle(NAMES.slice()), off:{}, clue:0, phase:'intro', tut:0, pick:null }; }
-let S = LS.get('qeq_state');
-if(!S || !Array.isArray(S.order) || S.order.length!==NAMES.length || !S.order.every(n=>NAMES.includes(n))) S = newGame();
+// Cada vegada que s'obre la web (QR, enllaç o recàrrega) comença sempre a la pantalla del logo
+let S = newGame();
+try{ localStorage.removeItem('qeq_state'); }catch(e){}
 const save = () => LS.set('qeq_state', S);
 const savePrefs = () => LS.set('qeq_prefs', prefs);
 
